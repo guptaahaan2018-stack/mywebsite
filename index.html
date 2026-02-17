@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>My AI Chat</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: #f0f0f0;
+text-align: center;
+}
+
+#chatBox{
+width: 400px;
+height: 400px;
+margin: auto;
+background: white;
+border: 2px solid black;
+overflow-y: scroll;
+padding: 10px;
+text-align: left;
+}
+
+.user{
+background: lightblue;
+padding: 8px;
+margin: 5px;
+border-radius: 10px;
+}
+
+.bot{
+background: lightgreen;
+padding: 8px;
+margin: 5px;
+border-radius: 10px;
+}
+
+input{
+width: 300px;
+padding: 10px;
+}
+
+button{
+padding: 10px 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🤖 My AI Chat</h1>
+
+<div id="chatBox"></div>
+
+<br>
+
+<input type="text" id="messageInput" placeholder="Ask me anything...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+function sendMessage(){
+
+var input = document.getElementById("messageInput");
+var message = input.value;
+
+if(message == "") return;
+
+// Show user message
+var userMsg = document.createElement("div");
+userMsg.className = "user";
+userMsg.innerText = "You: " + message;
+document.getElementById("chatBox").appendChild(userMsg);
+
+// AI reply
+var botMsg = document.createElement("div");
+botMsg.className = "bot";
+botMsg.innerText = "AI: " + getReply(message);
+document.getElementById("chatBox").appendChild(botMsg);
+
+input.value = "";
+}
+
+// Simple AI replies
+function getReply(text){
+
+text = text.toLowerCase();
+
+if(text.includes("hello")) return "Hi! Nice to meet you 🙂";
+if(text.includes("name")) return "I am your AI friend!";
+if(text.includes("how are you")) return "I am great! Thanks!";
+if(text.includes("bye")) return "Goodbye!";
+
+return "That’s interesting! Tell me more.";
+}
+
+</script>
+
+</body>
+</html>
